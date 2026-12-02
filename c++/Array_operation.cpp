@@ -23,6 +23,22 @@ int second_small(int arr[]);
 int large_(int arr[]);
 int second_large(int arr[]);
 
+enum Array_Operation
+{
+    INSERT = 1,
+    VIEW,
+    SEARCH,
+    UPDATE,
+    SORT,
+    DUPLICATE,
+    MOVE_0,
+    REVERSE,
+    RESET,
+    DELETE,
+
+    EXIT
+};
+
 int main(int c, char *arr_[])
 {
     int choice;
@@ -58,37 +74,37 @@ int main(int c, char *arr_[])
 
         system("cls");
 
-        if (choice == 1)
+        if (choice == INSERT)
             insert(arr);
 
-        else if (choice == 2)
+        else if (choice == VIEW)
             view(arr);
 
-        else if (choice == 3)
+        else if (choice == SEARCH)
             search(arr);
 
-        else if (choice == 4)
+        else if (choice == DELETE)
             update(arr);
 
-        else if (choice == 5)
+        else if (choice == SORT)
             sort(arr);
 
-        else if (choice == 6)
+        else if (choice == DUPLICATE)
             duplicate(arr);
 
-        else if (choice == 7)
+        else if (choice == MOVE_0)
             move_0(arr);
 
-        else if (choice == 8)
+        else if (choice == REVERSE)
             reverse(arr);
 
-        else if (choice == 9)
+        else if (choice == RESET)
             reset_arr(arr, temp_array);
 
-        else if (choice == 10)
+        else if (choice == DELETE)
             delete_(arr);
 
-        if (choice < 1 || choice > 11)
+        if (choice < INSERT || choice > EXIT)
         {
             cout << "Invalid Choice !" << endl;
             cout << "Press Any Key To Try Again ! ";
@@ -101,7 +117,7 @@ int main(int c, char *arr_[])
              << "Press Any Key To Continue ! ";
         getch();
 
-    } while (choice != 11);
+    } while (choice != EXIT);
 
     return 0;
 }
@@ -138,7 +154,6 @@ void insert(int arr[])
 
 void view(int arr[])
 {
-
 
     cout << "[ ";
 
